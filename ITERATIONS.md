@@ -68,9 +68,30 @@
     - `frontend/src/app/page.module.css` (réécrit) — hero sombre avec badge/titre/devise, tableau restylé en carte sombre bordée, contraste AA (orange en texte sur fond sombre uniquement) (critères 1, 2 et 3).
     - `frontend/src/app/page.tsx` — ajout du badge « Réseau de mécènes » et du conteneur de carte autour du tableau, logo/devise/sélecteur de rôle conservés sans changement de logique (critère 1).
 
-## À venir (reporté après l'itération 2 — temps restant insuffisant pour une itération supplémentaire dans ce build)
+## Itération 2bis : filtre « 300 salariés et plus » (geste minimal, dernière itération du build)
 
-1. **Filtre par catégorie** (était l'itération 2 initiale) : boutons/menu sur les trois catégories (50-250, 250-500, +500 salariés), tableau mis à jour sans rechargement. Fonction de catégorisation à tester (1 à 2 tests unitaires).
-2. **Fiche mécène avec contact RSE fictif** (était l'itération 3) : clic sur une ligne → fiche avec secteur, effectif, adresse, contact RSE fictif (nom, email, téléphone) ou Directeur général à défaut. Couvre l'hypothèse « la trésorière identifie un contact actionnable ». Règle « RSE sinon Directeur général » à tester (1 test).
-3. Priorisation : case « À contacter » / « À écarter » sur la fiche, remontée en tête du tableau des entreprises retenues.
-4. Export ou impression de la liste priorisée (si le temps le permet — sinon à signaler ✂️ comme hors périmètre du build).
+⚠️ Demande reçue en cours de build pour un outil interne séparé (cahier des charges complet : Statut/Priorité/export Excel/import/contacts réels) : **hors périmètre de ce dépôt**, non traitée ici — données réelles et architecture incompatibles avec l'application publique (voir refus explicité dans la conversation). La tranche fictive demandée en remplacement (Statut, Priorité éditables, groupement par catégorie, filtre 300+) ne tenait pas non plus dans le temps restant annoncé (9 minutes, sous le minimum codage + publication + tour de test). **Décision du développeur, risque assumé** : ne coder que le filtre seul, sans tour de test de l'équipe avant publication.
+
+- **Dans le périmètre** : un bouton bascule « Tous » / « 300 salariés et plus » au-dessus du tableau, sans rechargement.
+- **Hors périmètre** (reporté, voir ci-dessous) : Statut/Priorité éditables, groupement par catégorie, fiche mécène, export.
+- **Critère d'acceptation** : étant donné le tableau affiché, quand on clique sur le bouton de filtre, alors seules les entreprises à 300 salariés ou plus restent visibles, et un second clic réaffiche toutes les entreprises.
+- **Codage estimé** : 3 minutes (budget d'urgence, 9 minutes totales annoncées).
+- **Bilan** :
+  - Temps restant annoncé : 9 minutes (2026-12-10, juste avant le codage).
+  - Durée de codage réelle : moins d'1 minute, aucun dépassement.
+  - Critère satisfait : le filtre bascule correctement (vérifié par `curl` sur la page déployée, pas par un tour de test de l'équipe — **à vérifier par vous dans PM Lab si le temps le permet encore**).
+  - Reporté : tout le reste de la demande (Statut/Priorité/groupement/export), voir « À venir ».
+  - Le harnais n'a rien bloqué : `npm test` (racine + frontend, 2+3 tests) au vert, `./scripts/verifier-deployabilite.sh` sans borne, `npm run build` au vert.
+  - **Modifications** :
+    - `frontend/src/app/mecenes.ts` — fonction `effectifMinimum(mecenes, seuil)` (critère).
+    - `frontend/src/app/mecenes.test.ts` — test de `effectifMinimum`.
+    - `frontend/src/app/page.tsx` — état `seuilActif` et bouton de bascule (critère).
+    - `frontend/src/app/page.module.css` — style du bouton `.filtre`.
+
+## À venir (reporté — temps du build épuisé)
+
+1. **Statut et Priorité éditables** sur le tableau (À contacter / Contacté / Relancé / Accepté / Refusé ; Haute / Moyenne / Basse), en mémoire uniquement (pas de persistance sans backend dédié).
+2. **Groupement par catégorie** dans l'ordre 250-500, puis +500, puis 50-249 salariés.
+3. **Fiche mécène avec contact RSE fictif** : clic sur une ligne → fiche avec secteur, effectif, adresse, contact RSE fictif (nom, email, téléphone) ou Directeur général à défaut. Couvre l'hypothèse « la trésorière identifie un contact actionnable ». Règle « RSE sinon Directeur général » à tester (1 test).
+4. Priorisation : case « À contacter » / « À écarter » sur la fiche, remontée en tête du tableau des entreprises retenues.
+5. Export ou impression de la liste priorisée (si le temps le permet dans une prochaine édition — sinon ✂️ hors périmètre).

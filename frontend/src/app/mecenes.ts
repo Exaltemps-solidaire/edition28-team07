@@ -21,3 +21,7 @@ export const mecenesFictifs: Mecene[] = [
 export function parEffectifDecroissant(mecenes: Mecene[]): Mecene[] {
   return [...mecenes].sort((a, b) => b.effectif - a.effectif);
 }
+
+export function effectifMinimum(mecenes: Mecene[], seuil: number): Mecene[] {
+  return mecenes.filter((m) => m.effectif >= seuil);
+}
