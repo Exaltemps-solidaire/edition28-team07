@@ -1,0 +1,63 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100%;
+  font-family: var(--font-geist-sans);
+  background: #fff;
+  color: var(--phenix-encre);
+}
+
+.entete {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: var(--phenix-fond-sombre);
+  color: #fff;
+}
+
+.entete img {
+  border-radius: 8px;
+}
+
+.titre {
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--phenix-rouge-orange);
+}
+
+.sousTitre {
+  font-size: 14px;
+  color: #fff;
+}
+
+.selecteurRole {
+  margin-left: auto;
+  font-size: 14px;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.tableau {
+  width: 100%;
+  max-width: 800px;
+  border-collapse: collapse;
+}
+
+.tableau th,
+.tableau td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.tableau th {
+  background: var(--phenix-jaune);
+  color: var(--phenix-encre);
+}
