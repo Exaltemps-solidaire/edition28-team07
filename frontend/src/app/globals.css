@@ -2,12 +2,14 @@
   --background: #ffffff;
   --foreground: #171717;
 
-  /* Charte Phénix — approximation, à valider par l'association (passation/contexte/charte.md) */
-  --phenix-jaune: #f5c200;
-  --phenix-orange: #f0922a;
-  --phenix-rouge-orange: #e2652a;
-  --phenix-encre: #2b211c;
-  --phenix-fond-sombre: #111111;
+  /* Identité noir/orange façon EWOR, décidée en remplacement de la charte Phénix (voir adr.md, 2026-12-10) */
+  --ewor-fond: #080808;
+  --ewor-fond-carte: #141414;
+  --ewor-bordure: #292929;
+  --ewor-orange: #ff6a00;
+  --ewor-orange-clair: #ff8c32;
+  --ewor-texte: #ffffff;
+  --ewor-texte-attenue: #a1a1a1;
 }
 
 @media (prefers-color-scheme: dark) {

@@ -42,36 +42,35 @@
     - `podman-compose.yml` (créé, racine) — déploiement sur `core-network`, ports 8080/8081.
     - `e2e/demo.spec.ts` — étapes de l'itération 1 (hors DoD).
 
-## Itération 2 : le filtre par catégorie fonctionne
+## Itération 2 : l'identité visuelle passe en noir/orange façon EWOR, logo et devise Phénix conservés
 
-- **Dans le périmètre** : filtre (boutons ou menu) sur les trois catégories (50-250, 250-500, +500 salariés) ; le tableau se met à jour sans rechargement.
-- **Hors périmètre** : fiche mécène, priorisation.
+⚠️ **Décision d'équipe en cours de build** (voir [adr.md](./adr.md), entrée du 2026-12-10) : la charte Phénix de l'itération 1 est remplacée par une identité noir/orange inspirée de ewor.com, à la demande explicite de l'équipe, validée par les cadreurs. Le logo et la devise Phénix sont conservés. L'itération « filtre par catégorie » initialement prévue ici est reportée (voir « À venir ») : avec ~25 minutes annoncées restantes au moment de la décision (2026-12-10, ~17h20), le budget ne couvre plus qu'une seule itération (codage + publication + tour de test ≈ 25 min, sans marge) — celle-ci est donc traitée comme la **dernière avant la fin du build**, consacrée à l'identité visuelle qui sera montrée au pitch.
+
+- **Dans le périmètre** : section hero (logo, titre et devise Phénix, accroche) sur fond `#080808`, accents orange `#FF6A00`/`#FF8C32` ; restyle du tableau existant (même données, même tri, même sélecteur de rôle) en cartes/bordures sombres ; contraste AA vérifié partout (pas de texte blanc en petit sur fond orange — l'orange n'est utilisé qu'en texte sur fond sombre, jamais en texte blanc sur fond orange) ; aucune animation complexe.
+- **Hors périmètre** : filtre par catégorie, fiche mécène, toute nouvelle donnée ou fonctionnalité.
 - **Critères d'acceptation** :
-  - Étant donné le tableau affiché, quand on sélectionne « +500 salariés », alors seules les entreprises de cette catégorie restent visibles.
-  - Étant donné un filtre actif, quand on revient à « Toutes », alors le tableau complet réapparaît, toujours trié par effectif décroissant.
-- **Hypothèse de l'équipe couverte** : aucune directement — prépare la hypothèse (la trésorière trouve vite la catégorie qui l'intéresse), mesurée qualitativement au pitch, pas par un test automatisé.
-- **Codage estimé** : 6 minutes.
-- **Fichiers prévus** : `frontend/src/app/page.tsx`, un composant de filtre (`frontend/src/app/FiltreCategorie.tsx`), une fonction de catégorisation (`frontend/src/app/mecenes.ts`).
-- **Tests unitaires prévus** : 1 à 2, sur la fonction qui classe un effectif dans une catégorie.
-- **Étapes ajoutées à la démo** : sélectionner « +500 salariés », constater le filtrage.
-- **Bilan** : _à remplir en fin d'itération._
+  - Étant donné `/`, quand la page s'affiche, alors le hero montre le logo et la devise Phénix sur fond `#080808` avec accent orange, sans régression du sélecteur de rôle.
+  - Étant donné le tableau des mécènes, quand il s'affiche, alors son habillage est noir/orange et chaque texte respecte le contraste AA.
+  - Étant donné la page, quand on l'inspecte, alors aucune animation complexe n'a été ajoutée.
+- **Hypothèse de l'équipe couverte** : aucune — identité visuelle uniquement.
+- **Codage estimé** : 8 minutes (budget réduit du fait du temps restant).
+- **Fichiers prévus** : `frontend/src/app/globals.css`, `frontend/src/app/page.module.css`, `frontend/src/app/page.tsx`.
+- **Tests unitaires prévus** : aucun nouveau (pure restyle, pas de nouvelle logique métier) ; les tests existants (`mecenes.test.ts`) doivent rester au vert.
+- **Étapes ajoutées à la démo** : aucune (le cas passant ne change pas, seul l'habillage change).
+- **Bilan** :
+  - Temps restant annoncé au début : ~25 minutes (2026-12-10, communiqué par le développeur dans le même message que la décision ci-dessus ; non redemandé pour ne pas perdre de temps sur un budget déjà très serré).
+  - Durée de codage réelle : 1 minute (pas de dépassement, pas d'alarme).
+  - Critères satisfaits : les 3 (hero noir/orange avec logo et devise, tableau restylé en carte sombre avec contraste AA — orange uniquement en texte sur fond sombre, jamais en texte blanc sur fond orange —, aucune animation ajoutée).
+  - Reporté : filtre par catégorie et fiche mécène, voir « À venir ».
+  - Le harnais n'a rien bloqué ni refusé : `npm test` (racine + frontend, 2+2 tests existants) au vert, `npm run build` (frontend) au vert, `./scripts/verifier-deployabilite.sh` sans borne.
+  - **Modifications** :
+    - `frontend/src/app/globals.css` — remplacement des variables de palette Phénix par la palette EWOR (`--ewor-fond`, `--ewor-fond-carte`, `--ewor-bordure`, `--ewor-orange`, `--ewor-orange-clair`, `--ewor-texte`, `--ewor-texte-attenue`) (critères 1 et 2).
+    - `frontend/src/app/page.module.css` (réécrit) — hero sombre avec badge/titre/devise, tableau restylé en carte sombre bordée, contraste AA (orange en texte sur fond sombre uniquement) (critères 1, 2 et 3).
+    - `frontend/src/app/page.tsx` — ajout du badge « Réseau de mécènes » et du conteneur de carte autour du tableau, logo/devise/sélecteur de rôle conservés sans changement de logique (critère 1).
 
-## Itération 3 : la fiche mécène affiche le contact RSE fictif
+## À venir (reporté après l'itération 2 — temps restant insuffisant pour une itération supplémentaire dans ce build)
 
-- **Dans le périmètre** : clic sur une ligne du tableau → fiche avec secteur, effectif, adresse du siège, contact RSE fictif (nom, email, téléphone) ou Directeur général si pas de RSE.
-- **Hors périmètre** : case à cocher « À contacter / À écarter » (reportée à l'itération 4), export.
-- **Critères d'acceptation** :
-  - Étant donné le tableau affiché, quand on clique sur une entreprise, alors sa fiche s'ouvre avec secteur, effectif, adresse et contact (fictifs).
-  - Étant donné une entreprise sans responsable RSE dans les données, quand on ouvre sa fiche, alors le Directeur général est affiché à la place.
-- **Hypothèse de l'équipe couverte** : oui — « la trésorière identifie au moins un contact actionnable dès la première utilisation » (mesure : présence d'un contact exploitable sur la fiche).
-- **Codage estimé** : 8 minutes.
-- **Fichiers prévus** : `frontend/src/app/mecene/[id]/page.tsx` (ou route équivalente selon le routeur du squelette), `frontend/src/app/mecenes.ts` (ajout des champs contact), lien depuis `page.tsx`.
-- **Tests unitaires prévus** : 1, sur la règle « RSE sinon Directeur général ».
-- **Étapes ajoutées à la démo** : cliquer sur une entreprise, constater la fiche et son contact.
-- **Bilan** : _à remplir en fin d'itération._
-
-## À venir (non détaillé, à affiner selon le temps réellement restant après l'itération 3)
-
-1. Priorisation : case « À contacter » / « À écarter » sur la fiche, remontée en tête du tableau des entreprises retenues.
-2. Export ou impression de la liste priorisée (si le temps le permet — sinon à signaler ✂️ comme hors périmètre du build).
-3. Stabilisation finale pour le pitch (si le temps restant ne permet plus qu'une itération).
+1. **Filtre par catégorie** (était l'itération 2 initiale) : boutons/menu sur les trois catégories (50-250, 250-500, +500 salariés), tableau mis à jour sans rechargement. Fonction de catégorisation à tester (1 à 2 tests unitaires).
+2. **Fiche mécène avec contact RSE fictif** (était l'itération 3) : clic sur une ligne → fiche avec secteur, effectif, adresse, contact RSE fictif (nom, email, téléphone) ou Directeur général à défaut. Couvre l'hypothèse « la trésorière identifie un contact actionnable ». Règle « RSE sinon Directeur général » à tester (1 test).
+3. Priorisation : case « À contacter » / « À écarter » sur la fiche, remontée en tête du tableau des entreprises retenues.
+4. Export ou impression de la liste priorisée (si le temps le permet — sinon à signaler ✂️ comme hors périmètre du build).
